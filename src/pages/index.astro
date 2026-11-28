@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const posts = (await getCollection('docs'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Layout>
+  <section class="hero">
+    <h1>SwiftCash Help Center</h1>
+    <p>
+      Guides for the official SwiftCash wallet: earn interest in the non-custodial SwiftCash Bank, keep your keys safe, and more.
+    </p>
+    <div class="search-wrap">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        id="guide-search"
+        placeholder="Search..."
+        autocomplete="off"
+        aria-label="Search guides"
+      />
+    </div>
+  </section>
+
+  <section class="guides">
+    <div class="grid" id="guide-grid" aria-live="polite">
+      {
+        posts.map((post) => (
+          <a class="panel guide-card" href={`/guides/${post.id}/`} data-title={post.data.title.toLowerCase() + ' ' + post.data.description.toLowerCase()}>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+          </a>
+        ))
+      }
+    </div>
+    <p class="search-empty" id="search-empty">No guides match your search.</p>
+  </section>
+</Layout>
+
+<script>
+  const input = document.getElementById('guide-search') as HTMLInputElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('.guide-card'));
+  const empty = document.getElementById('search-empty');
+
+  input?.addEventListener('input', () => {
+    const query = input.value.trim().toLowerCase();
+    let visible = 0;
+    for (const card of cards) {
+      const match = card.dataset.title?.includes(query) ?? true;
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    }
+    if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+  });
+</script>

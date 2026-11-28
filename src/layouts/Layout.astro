@@ -1,0 +1,59 @@
+---
+import '../styles/help.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = 'SwiftCash Help', description = 'Guides and answers for the SwiftCash wallet: earn interest, secure your keys, and more.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SwiftCash Help" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="/">
+          <img class="brand-logo" src="/favicon.svg" alt="" width="28" height="28" />
+          <span class="brand-name">SwiftCash <span class="brand-sub">Help</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="https://swiftcash.cc/" target="_blank" rel="noopener">Website</a>
+          <a href="https://app.swiftcash.cc/" target="_blank" rel="noopener">Wallet</a>
+          <a href="https://github.com/swiftcashproject" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        SwiftCash is a 100% Proof-of-Stake cryptocurrency with decentralized interest rates capped
+        between 1% and 10% annually. Learn more at
+        <a href="https://swiftcash.cc/" target="_blank" rel="noopener">swiftcash.cc</a>.
+      </p>
+    </footer>
+  </body>
+</html>
