@@ -53,6 +53,8 @@ Before converting any balance, make sure the relevant address has enough BNB to 
 
 Without sufficient BNB, you won't be able to submit the conversion transaction.
 
+You can also use the fire icon on the right of your BNB balance to top up your gas with SWIFT.
+
 ## Step 4: Convert Your Balance
 
 Once you've confirmed that you have enough BNB for gas, locate the red balance you want to convert.
